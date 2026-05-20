@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RYZE Superfoods Vouchers</title>
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        font-family: 'Manrope', sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255, 194, 94, 0.08), transparent 25%),
+          radial-gradient(circle at bottom right, rgba(57, 120, 92, 0.08), transparent 20%),
+          #fbf7f1;
+        overflow-x: hidden;
+      }
+
+      html {
+        overflow-x: hidden;
+      }
+
+      .display-font {
+        font-family: 'Fraunces', serif;
+      }
+
+      .grid-fade {
+        background-image: linear-gradient(rgba(120, 90, 50, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 90, 50, 0.05) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .soft-shadow {
+        box-shadow: 0 18px 50px rgba(45, 33, 24, 0.08);
+      }
+
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="text-[#2c231d]">
+    <div class="grid-fade min-h-screen">
+      <div class="mx-auto flex min-w-0 max-w-6xl flex-col gap-8 px-4 py-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-amber-200/70 bg-white/75 px-4 py-2 text-xs text-[#7a674f] backdrop-blur flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 font-bold uppercase tracking-[0.18em] text-amber-700">Unofficial Guide</span>
+            <span class="hidden sm:inline-block text-sm text-[#7a674f]">This is an independent savings portal and usage guide for <strong>ryzesuperfoodscode.com</strong>.</span>
+          </div>
+          <div class="min-w-0 text-sm text-[#7a674f]">We are not official agents of RYZE Superfoods LLC.</div>
+        </div>
+
+        <header class="flex flex-col gap-4 rounded-[2rem] border border-white/70 bg-white/80 px-5 py-4 shadow-[0_20px_60px_rgba(68,49,35,0.08)] backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2d241f] text-xl text-amber-300">◧</div>
+            <div>
+              <h1 class="text-lg font-extrabold tracking-tight">RYZE Superfoods Vouchers</h1>
+              <p class="text-xs font-semibold uppercase tracking-[0.26em] text-[#b4a08c]">Tested &amp; Updated: May 2026</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-sm font-semibold">
+            <div class="rounded-full border border-emerald-200 bg-white px-4 py-2 text-emerald-700 shadow-sm">● 1 Active Coupon Checked Today</div>
+            <button id="best-code-button" data-copy="{{ best_code }}" class="rounded-full bg-[#2d241f] px-4 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1f1814]">
+              ✨ Best Code: {{ best_code }}
+            </button>
+          </div>
+        </header>
+
+        <main class="flex flex-col gap-12">
+          <section class="soft-shadow min-w-0 overflow-hidden rounded-[2rem] bg-[#3a2d26] px-6 py-8 text-white sm:px-10 lg:px-12">
+            <div class="max-w-3xl">
+              <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em] text-amber-200">
+                <span>★</span>
+                <span>Ultimate Saving Central</span>
+                <span class="ml-1 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-100/80">▣ {{ updated_label }}</span>
+              </div>
+              <h2 class="display-font max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">
+                Get <span class="inline-flex items-center rounded-full bg-amber-300 px-3 py-1 align-middle text-[#2d241f] shadow-[0_8px_20px_rgba(245,159,26,0.22)]">15% Off</span> RYZE Superfood Mushroom Coffee
+              </h2>
+              <p class="mt-5 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">
+                Tired of coffee jitters, crash habits, or uncomfortable morning bloat? This page highlights a cleaner, wellness-led offer with a clear code, a strong bonus stack, and an easy checkout path.
+              </p>
+            </div>
+
+            <div class="mt-8 grid gap-3 rounded-3xl border border-white/10 bg-white/5 p-4 md:grid-cols-4 md:gap-0 md:p-6">
+              {% for stat in hero_stats %}
+              <div class="px-2 py-2 md:px-4 {% if not forloop.last %}md:border-r md:border-white/10{% endif %}">
+                <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-white/45">{{ stat.label }}</p>
+                <p class="mt-1 text-lg font-extrabold text-white sm:text-xl">{{ stat.value }}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </section>
+
+          <section class="min-w-0 space-y-6">
+            <div class="flex flex-col gap-4 border-b border-amber-100 pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-[0.26em] text-[#c5892f]">Verified Promo List</p>
+                <h3 class="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Active RYZE Superfood Vouchers &amp; Promo Codes</h3>
+                <p class="mt-1 max-w-2xl text-sm text-[#7e6b56]">Use the coupon block below to copy the code instantly and mirror the same conversion-heavy structure from the reference page.</p>
+              </div>
+              <div class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-semibold text-emerald-700 shadow-sm">
+                <span>◉</span>
+                Tested &amp; Works Sitewide
+              </div>
+            </div>
+
+            {% for coupon in coupons %}
+            <article class="soft-shadow min-w-0 rounded-[1.9rem] border-2 border-[#5b4a3f] bg-[#fcfaf7]">
+              <div class="relative min-w-0 px-5 py-4 sm:px-7 sm:py-6">
+                <div class="absolute -top-3 left-5 inline-flex rounded-full bg-[#2d241f] px-4 py-1 text-xs font-black uppercase tracking-[0.22em] text-amber-300 shadow-lg">
+                  {{ coupon.badge }}
+                </div>
+                <div class="grid min-w-0 gap-5 lg:grid-cols-[1.08fr_0.92fr]">
+                  <div class="min-w-0 pt-2">
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span class="text-[2.45rem] font-black leading-none tracking-tight sm:text-[3rem]">{{ coupon.discount_label }}</span>
+                      <span class="rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-700">Verified Active</span>
+                      <span class="text-sm font-medium text-[#a18f7b]">Sitewide</span>
+                    </div>
+                    <h4 class="mt-4 text-2xl font-extrabold tracking-tight sm:text-[1.9rem]">{{ coupon.title }}</h4>
+                    <p class="mt-3 max-w-2xl text-[15px] leading-7 text-[#6f5d4d]">{{ coupon.details }}</p>
+                    <div class="mt-5 flex flex-wrap items-center gap-3 text-sm">
+                      <div><span class="font-black text-[#2d241f]">Best for:</span> <span class="text-[#716152]">{{ coupon.best_for }}</span></div>
+                      <span class="text-[#d5c9bb]">•</span>
+                      <div class="font-semibold text-emerald-700">{{ coupon.success }}</div>
+                    </div>
+                  </div>
+                  <div class="min-w-0 rounded-2xl border border-[#e7ddd1] bg-white p-4 sm:p-5">
+                    <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                      <div class="min-w-0">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#b5a28f]">Best Coupon Code</p>
+                        <p class="mt-2 max-w-full min-w-0 truncate text-lg font-black tracking-[0.12em] text-[#2d241f] sm:text-[1.4rem] sm:tracking-[0.22em]">{{ coupon.code }}</p>
+                      </div>
+                      <button data-copy="{{ coupon.code }}" class="rounded-xl bg-[#2d241f] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#171210]">
+                        Copy<br />Code
+                      </button>
+                    </div>
+                    <div class="mt-4 rounded-2xl border border-dashed border-[#b8efd1] bg-[#eefbf4] px-4 py-4 text-sm leading-6 text-[#2f6f57]">
+                      This code triggers a fully backed 30-day money-back guarantee and keeps the checkout line simple.
+                    </div>
+                    <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+                      <div class="min-w-0 text-xs font-semibold text-[#9d8a77]">Click code above to copy &amp; open ryzesuperfoods.com</div>
+                      <p class="text-right text-xs font-semibold text-[#ab9b87]">{{ coupon.price_note }}</p>
+                    </div>
+                    <div class="mt-4 flex items-center justify-end gap-2 text-xs text-[#b1a293]">
+                      <span>Was this helpful?</span>
+                      <span>👍 121</span>
+                      <span>👎</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+
+            <section class="rounded-[2rem] border border-[#ece3d7] bg-[#fdfaf5] p-5 sm:p-7">
+              <div class="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-[0.26em] text-[#d39b34]">Smart Savings Tool</p>
+                  <h3 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Calculate Your RYZE Superfoods Savings</h3>
+                  <p class="mt-3 max-w-xl text-sm leading-6 text-[#786654]">Select a package below to mirror the layered calculator module from the reference, with the price stack and bonus row sitting side by side.</p>
+
+                  <p class="mt-8 text-xs font-extrabold uppercase tracking-[0.22em] text-[#a38d74]">Step 1: Choose Your Package</p>
+                  <div class="mt-3 grid gap-3">
+                    {% for package in packages %}
+                    <button class="group rounded-2xl border p-4 text-left transition {% if package.featured %}border-[#2d241f] bg-[#2d241f] text-white shadow-lg{% else %}border-[#e7ddd1] bg-white hover:border-[#b7a28a]{% endif %}">
+                      <div class="flex items-start justify-between gap-4">
+                        <div>
+                          <p class="text-[10px] font-black uppercase tracking-[0.22em] {% if package.featured %}text-amber-300{% else %}text-[#a38d74]{% endif %}">{% if package.featured %}Best Value for Beginners{% else %}Perfect Trial{% endif %}</p>
+                          <h4 class="mt-2 text-lg font-extrabold">{{ package.name }}</h4>
+                          <p class="mt-1 text-sm {% if package.featured %}text-white/70{% else %}text-[#7a6856]{% endif %}">{{ package.caption }}</p>
+                        </div>
+                        <div class="text-right">
+                          <p class="text-[10px] font-bold uppercase tracking-[0.2em] {% if package.featured %}text-amber-300/80{% else %}text-[#9f8d79]{% endif %}">{{ package.price }}</p>
+                        </div>
+                      </div>
+                    </button>
+                    {% endfor %}
+                  </div>
+                </div>
+
+                <aside class="rounded-[1.7rem] border border-[#eadfce] bg-white p-5 sm:p-6">
+                  <p class="text-xs font-extrabold uppercase tracking-[0.24em] text-[#b8a089]">Your Detailed Checkout Estimate</p>
+                  <div class="mt-5 space-y-4 text-sm">
+                    {% for label, value in estimate_items %}
+                    <div class="flex items-start justify-between gap-4 border-b border-dashed border-[#efe5d8] pb-3 last:border-b-0 last:pb-0">
+                      <span class="max-w-xs {% if 'Coupon Discount' in label %}font-bold text-emerald-700{% else %}text-[#755f4d]{% endif %}">{{ label }}</span>
+                      <span class="font-bold {% if value == 'FREE' or 'FREE' in value %}text-emerald-700{% else %}text-[#2d241f]{% endif %}">{{ value }}</span>
+                    </div>
+                    {% endfor %}
+                  </div>
+
+                  <div class="mt-6 rounded-2xl bg-[#f7f1e8] p-4">
+                    <div class="flex items-end justify-between gap-3">
+                      <div>
+                        <p class="text-sm font-extrabold text-[#2d241f]">Final Price:</p>
+                        <p class="text-xs text-[#917e68]">only $1.28 per mug</p>
+                      </div>
+                      <div class="text-right">
+                        <p class="text-3xl font-black text-[#2d241f]">$38.25</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 rounded-2xl border border-dashed border-[#dbcab7] bg-[#fbf7f2] p-4">
+                    <div class="flex items-center justify-between gap-3">
+                      <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#b29c87]">Best Coupon Code</p>
+                        <p class="mt-1 text-base font-black tracking-[0.2em]">{{ coupon.code }}</p>
+                      </div>
+                      <button data-copy="{{ coupon.code }}" class="rounded-xl bg-[#2d241f] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#171210]">Copy Code</button>
+                    </div>
+                    <p class="mt-3 text-sm text-[#6f5d4d]">This coupon keeps the offer box compact and value-led, just like the reference layout.</p>
+                  </div>
+                </aside>
+              </div>
+            </section>
+          </section>
+
+          <section class="rounded-[2rem] border border-white/70 bg-white/80 p-5 shadow-[0_16px_50px_rgba(57,41,29,0.06)] sm:p-7">
+            <div class="flex min-w-0 flex-col gap-5 border-b border-[#ece3d7] pb-5 lg:flex-row lg:items-center lg:justify-between">
+              <div class="flex min-w-0 gap-3 overflow-x-auto pb-1">
+                {% for tab in tabs %}
+                <button class="tab-button whitespace-nowrap border-b-2 border-transparent px-1 py-2 text-sm font-extrabold text-[#6f5d4d] transition hover:text-[#2d241f] {% if forloop.first %}tab-active border-[#2d241f] text-[#2d241f]{% endif %}" data-tab="tab-{{ forloop.counter }}">{{ tab.title }}</button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div id="tab-panels" class="mt-6 space-y-6">
+              {% for tab in tabs %}
+              <article id="tab-{{ forloop.counter }}" class="tab-panel {% if not forloop.first %}hidden{% endif %}">
+                <div class="grid gap-8 lg:grid-cols-[1.08fr_0.92fr]">
+                  <div>
+                    <h3 class="display-font text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{{ tab.headline }}</h3>
+                    <p class="mt-4 max-w-3xl text-base leading-7 text-[#6f5d4d]">{{ tab.copy }}</p>
+
+                    {% if tab.layout == 'benefits' %}
+                    <div class="mt-6 grid gap-4 md:grid-cols-3">
+                      {% for card in tab.cards %}
+                      <div class="rounded-2xl border border-[#eee4d7] bg-[#fcfaf7] p-4">
+                        <div class="flex items-center gap-2">
+                          <span class="h-2.5 w-2.5 rounded-full {{ card.dot }}"></span>
+                          <h4 class="text-sm font-extrabold">{{ card.title }}</h4>
+                        </div>
+                        <p class="mt-3 text-sm leading-6 text-[#766452]">{{ card.copy }}</p>
+                      </div>
+                      {% endfor %}
+                    </div>
+                    {% elif tab.layout == 'ingredients' %}
+                    <div class="mt-6 grid gap-4 md:grid-cols-3">
+                      {% for card in tab.cards %}
+                      <div class="rounded-2xl border border-[#eee4d7] bg-[#fcfaf7] p-4">
+                        <div class="inline-flex rounded-full bg-amber-50 px-2 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-amber-700">{{ card.badge }}</div>
+                        <h4 class="mt-3 text-sm font-extrabold">{{ card.title }}</h4>
+                        <p class="mt-2 text-sm leading-6 text-[#766452]">{{ card.copy }}</p>
+                      </div>
+                      {% endfor %}
+                    </div>
+                    {% elif tab.layout == 'comparison' %}
+                    <div class="mt-6 overflow-hidden rounded-2xl border border-[#eadfce] bg-white">
+                      <div class="grid grid-cols-4 border-b border-[#eadfce] bg-[#f8f3ec] text-xs font-extrabold uppercase tracking-[0.18em] text-[#987e5e]">
+                        {% for header in tab.table_headers %}
+                        <div class="px-4 py-3 {% if forloop.counter == 2 %}bg-emerald-50 text-emerald-800{% endif %}">{{ header }}</div>
+                        {% endfor %}
+                      </div>
+                      <div class="divide-y divide-[#f0e6d9] text-sm">
+                        {% for row in tab.table_rows %}
+                        <div class="grid grid-cols-4">
+                          {% for cell in row %}
+                          <div class="px-4 py-4 leading-6 {% if forloop.counter == 2 %}bg-emerald-50 font-semibold text-emerald-800{% elif forloop.counter == 4 %}text-red-500{% else %}text-[#6d5b49]{% endif %}">{{ cell }}</div>
+                          {% endfor %}
+                        </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                    {% elif tab.layout == 'steps' %}
+                    <div class="mt-6 grid gap-3">
+                      {% for step in tab.steps %}
+                      <div class="flex gap-4 rounded-2xl border border-[#eee4d7] bg-[#fcfaf7] p-4">
+                        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2d241f] text-sm font-extrabold text-amber-300">{{ forloop.counter }}</div>
+                        <p class="pt-1 text-sm leading-6 text-[#6d5b49]">{{ step }}</p>
+                      </div>
+                      {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-4 rounded-2xl border-l-4 border-[#f59f1a] bg-[#fffaf0] p-4 text-sm leading-6 text-[#6e5b44]">{{ tab.callout }}</div>
+                  </div>
+
+                  <div class="rounded-3xl border border-[#ecdcc7] bg-[#fefaf3] p-5">
+                    <p class="text-xs font-extrabold uppercase tracking-[0.24em] text-[#aa8e68]">What this tab covers</p>
+                    <div class="mt-4 space-y-4 text-sm leading-6 text-[#6d5b49]">
+                      <p>{{ tab.copy }}</p>
+                      <p>The layout should stay airy, with soft borders and a premium editorial tone so the tab feels like a guide rather than a checkout form.</p>
+                      <p>On mobile, this block should remain a single stacked column and preserve the same reading order as the desktop reference.</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+          </section>
+
+          <section class="rounded-[2rem] border border-[#ece3d7] bg-white/85 p-5 shadow-[0_16px_50px_rgba(57,41,29,0.06)] sm:p-7">
+            <div class="flex flex-col gap-4 border-b border-[#ece3d7] pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h3 class="text-2xl font-extrabold tracking-tight sm:text-3xl">RYZE Superfoods Coupon FAQs</h3>
+                <p class="mt-1 text-sm text-[#7e6b56]">Everything users need to know about the discount code flow and promo conditions.</p>
+              </div>
+              <div class="relative w-full sm:w-72">
+                <input class="w-full rounded-2xl border border-[#eadfce] bg-white px-4 py-3 pl-11 text-sm outline-none ring-0 placeholder:text-[#bcae9b] focus:border-[#c79a46]" placeholder="Search coupon questions..." />
+                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#c0ae9b]">⌕</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              {% for tab in faq_tabs %}
+              <button class="faq-tab rounded-full {% if forloop.first %}bg-[#2d241f] text-white font-bold shadow-sm{% else %}border border-[#eadfce] bg-white text-[#6f5d4d]{% endif %} px-4 py-2 text-sm font-semibold" data-faq-tab="{{ tab.key }}">{{ tab.label }}</button>
+              {% endfor %}
+            </div>
+
+            <div class="mt-4 space-y-4" id="faq-groups">
+              {% for tab in faq_tabs %}
+              <div class="faq-group {% if not forloop.first %}hidden{% endif %}" data-faq-group="{{ tab.key }}">
+                {% for faq in faqs %}
+                {% if tab.key == 'all' or faq.group == tab.key %}
+                <details class="group overflow-hidden rounded-2xl border border-[#eadfce] bg-white" {% if faq.open %}open{% endif %}>
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-extrabold text-[#2d241f]">
+                    <span>{{ faq.question }}</span>
+                    <span class="text-[#bcae9b] transition group-open:rotate-180">⌄</span>
+                  </summary>
+                  <div class="border-t border-[#f2eadf] px-5 py-4 text-sm leading-6 text-[#6d5b49]">{{ faq.answer }}</div>
+                </details>
+                {% endif %}
+                {% endfor %}
+              </div>
+              {% endfor %}
+            </div>
+          </section>
+
+          <section class="rounded-[2rem] border border-[#eadfce] bg-[#fcfaf6] p-5 sm:p-7">
+            <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+              <div class="min-w-0">
+                <h3 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Verified Customer Reviews</h3>
+                <p class="mt-1 max-w-2xl text-sm text-[#7e6b56]">Read experiences from wellness shoppers who bought through the promo page.</p>
+              </div>
+              <div class="w-fit rounded-2xl border border-[#efd9af] bg-[#fff7e3] px-4 py-3 text-center text-[#7e5410]">
+                <div class="text-2xl font-black leading-none">{{ reviews_meta.score }}</div>
+                <div class="mt-1 text-[10px] font-extrabold uppercase tracking-[0.22em]">Average Score</div>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-col gap-2 text-[#f59f1a] sm:flex-row sm:items-center sm:gap-3">
+              <span class="leading-none">★★★★★</span>
+              <span class="text-sm text-[#7e6b56]">{{ reviews_meta.count }}</span>
+            </div>
+
+            <button id="review-toggle-button" type="button" class="mt-5 w-full rounded-2xl border border-dashed border-[#d7cab8] bg-white py-4 text-sm font-semibold text-[#3c3129] transition hover:border-[#b89d75]">
+              Have you ordered RYZE? Click here to write a helpful review
+            </button>
+
+            <div id="review-form-panel" class="mt-5 {% if review_submitted or review_form.errors %}block{% else %}hidden{% endif %}">
+              <div class="rounded-[1.8rem] border-2 border-dashed border-[#cab9a5] bg-[#fcf8f1] p-5 sm:p-6">
+                <div class="flex flex-col gap-2 border-b border-[#e7ddcf] pb-4 sm:flex-row sm:items-center sm:justify-between">
+                  <h4 class="text-lg font-extrabold text-[#2d241f]">Tell us about your RYZE savings experience!</h4>
+                  <button id="review-form-close" type="button" class="text-sm font-semibold text-[#7a674f] underline decoration-[#bda98d] decoration-1 underline-offset-4">Cancel</button>
+                </div>
+
+                <div id="review-status-message" class="mt-4 {% if review_submitted %}rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800{% else %}hidden rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800{% endif %}">
+                  Thanks. Your review was submitted and is awaiting approval.
+                </div>
+
+                {% if review_form.errors %}
+                <div class="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  Please fix the highlighted fields and try again.
+                </div>
+                {% endif %}
+
+                <form id="review-form" class="mt-4 grid gap-4 lg:grid-cols-2" method="post">
+                  {% csrf_token %}
+                  <div class="space-y-4">
+                    <label class="block">
+                      <span class="mb-2 block text-xs font-extrabold uppercase tracking-[0.18em] text-[#6f5d4d]">Your Name</span>
+                      {{ review_form.name }}
+                    </label>
+                    <label class="block">
+                      <span class="mb-2 block text-xs font-extrabold uppercase tracking-[0.18em] text-[#6f5d4d]">Review Headline</span>
+                      {{ review_form.title }}
+                    </label>
+                    <label class="block">
+                      <span class="mb-2 block text-xs font-extrabold uppercase tracking-[0.18em] text-[#6f5d4d]">Rating</span>
+                      {{ review_form.rating }}
+                    </label>
+                  </div>
+                  <div class="space-y-4">
+                    <label class="block">
+                      <span class="mb-2 block text-xs font-extrabold uppercase tracking-[0.18em] text-[#6f5d4d]">Your Experience</span>
+                      {{ review_form.copy }}
+                    </label>
+                    <div class="flex justify-end">
+                      <button type="submit" class="rounded-full bg-[#2f241e] px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#211813]">Post Public Review</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between gap-3">
+              <div class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#c49c67]">Customer Review Carousel</div>
+              <div class="flex gap-2">
+                <button id="review-carousel-prev" type="button" class="rounded-full border border-[#eadfce] bg-white px-3 py-2 text-sm font-semibold text-[#6f5d4d] transition hover:border-[#b89d75]">←</button>
+                <button id="review-carousel-next" type="button" class="rounded-full border border-[#eadfce] bg-white px-3 py-2 text-sm font-semibold text-[#6f5d4d] transition hover:border-[#b89d75]">→</button>
+              </div>
+            </div>
+
+            <div id="review-carousel" class="hide-scrollbar mt-4 flex min-w-0 gap-4 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory">
+              {% for review in reviews %}
+              <article class="min-w-[18rem] snap-start rounded-2xl border border-[#eadfce] bg-white p-4 shadow-sm sm:min-w-[20rem] lg:min-w-[calc((100%-2rem)/3)]">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-sm font-extrabold text-emerald-700">{{ review.initial }}</div>
+                    <div>
+                      <p class="font-extrabold">{{ review.name }}</p>
+                      <p class="text-xs text-[#a59482]">{{ review.date }}</p>
+                    </div>
+                  </div>
+                  <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">Verified User</span>
+                </div>
+                <div class="mt-3 text-[#f59f1a]">★★★★★</div>
+                <h4 class="mt-3 text-sm font-extrabold">{{ review.title }}</h4>
+                <p class="mt-2 text-sm leading-6 text-[#6d5b49]">{{ review.copy }}</p>
+                <div class="mt-4 text-xs font-semibold text-[#c0ae9b]">Helpful review?</div>
+                <div class="mt-1 text-right text-xs font-semibold text-[#c0ae9b]">{{ review.helpful }}</div>
+              </article>
+              {% endfor %}
+            </div>
+          </section>
+        </main>
+
+        <footer class="mt-2 rounded-[2rem] border border-[#ede4d6] bg-[#f7f2ea] px-6 py-5 text-sm text-[#6d5b49]">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="font-extrabold text-[#2d241f]">ryzesuperfoodscode.com Savings Network</div>
+            <div class="rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#927c67]">Verified Independent Discount Portal © 2026</div>
+          </div>
+          <p class="mt-4 text-xs leading-6 text-[#8a7967]">Disclaimer &amp; Trademark Notification: this is a concept recreation for Django and Tailwind practice. It mirrors the layout, section order, and overall mood of the reference page so the implementation can be built and iterated locally.</p>
+        </footer>
+      </div>
+    </div>
+
+    <div id="code-popup" class="fixed bottom-4 left-4 right-4 z-50 max-w-[calc(100vw-2rem)] translate-y-6 opacity-0 pointer-events-none transition duration-300 ease-out sm:left-auto sm:right-6 sm:w-[22rem] sm:max-w-[22rem] sm:translate-y-6">
+      <div class="rounded-[1.4rem] border border-white/10 bg-[#2f241e] p-4 text-white shadow-[0_18px_60px_rgba(25,16,10,0.35)]">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="mt-1 flex h-9 w-9 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400">✓</div>
+            <div>
+              <p class="text-base font-extrabold leading-tight">Code Copied &amp; Activated!</p>
+              <p class="mt-1 text-sm leading-5 text-white/70">Coupon "<span id="popup-code-text">{{ best_code }}</span>" copied to your clipboard successfully!</p>
+            </div>
+          </div>
+          <button id="popup-close" class="text-white/50 transition hover:text-white">×</button>
+        </div>
+
+        <div class="my-4 border-t border-white/10"></div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://ryzesuperfoods.com/" target="_blank" rel="noreferrer" class="flex-1 rounded-xl bg-[#ff9800] px-4 py-3 text-center text-sm font-extrabold text-[#24180f] transition hover:bg-[#ffac27]">
+            Go to ryzesuperfoods.com (Discount Activated)
+          </a>
+          <button id="popup-stay" class="rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-white/80 transition hover:bg-white/5">Stay here</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const codePopup = document.getElementById('code-popup');
+      const popupCodeText = document.getElementById('popup-code-text');
+      const popupClose = document.getElementById('popup-close');
+      const popupStay = document.getElementById('popup-stay');
+
+      const showCodePopup = (code) => {
+        if (popupCodeText) {
+          popupCodeText.textContent = code;
+        }
+        codePopup.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
+        codePopup.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      };
+
+      const hideCodePopup = () => {
+        codePopup.classList.add('translate-y-6', 'opacity-0', 'pointer-events-none');
+        codePopup.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      };
+
+      document.querySelectorAll('[data-copy]:not(#best-code-button)').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const code = button.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(code);
+            const original = button.textContent;
+            button.textContent = 'Copied';
+            showCodePopup(code);
+            setTimeout(() => {
+              button.textContent = original;
+            }, 1200);
+          } catch (error) {
+            button.textContent = 'Copy failed';
+          }
+        });
+      });
+
+      document.getElementById('best-code-button')?.addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        const code = button.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(code);
+        } catch (error) {
+          // clipboard failure should not block the popup
+        }
+        showCodePopup(code);
+      });
+
+      popupClose?.addEventListener('click', hideCodePopup);
+      popupStay?.addEventListener('click', hideCodePopup);
+
+      const tabButtons = document.querySelectorAll('.tab-button');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const target = button.getAttribute('data-tab');
+          tabButtons.forEach((item) => item.classList.remove('tab-active', 'border-[#2d241f]', 'text-[#2d241f]', 'font-extrabold'));
+          button.classList.add('tab-active', 'border-[#2d241f]', 'text-[#2d241f]', 'font-extrabold');
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== target);
+          });
+        });
+      });
+
+      const faqButtons = document.querySelectorAll('.faq-tab');
+      const faqGroups = document.querySelectorAll('.faq-group');
+      faqButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const target = button.getAttribute('data-faq-tab');
+          faqButtons.forEach((item) => item.classList.remove('bg-[#2d241f]', 'text-white', 'font-bold', 'shadow-sm'));
+          faqButtons.forEach((item) => item.classList.add('border', 'border-[#eadfce]', 'bg-white', 'text-[#6f5d4d]'));
+          button.classList.remove('border', 'border-[#eadfce]', 'bg-white', 'text-[#6f5d4d]');
+          button.classList.add('bg-[#2d241f]', 'text-white', 'font-bold', 'shadow-sm');
+          faqGroups.forEach((group) => {
+            group.classList.toggle('hidden', group.getAttribute('data-faq-group') !== target);
+          });
+        });
+      });
+
+      const reviewToggleButton = document.getElementById('review-toggle-button');
+      const reviewFormPanel = document.getElementById('review-form-panel');
+      const reviewFormClose = document.getElementById('review-form-close');
+      const reviewForm = document.getElementById('review-form');
+      const reviewStatusMessage = document.getElementById('review-status-message');
+      const reviewCarousel = document.getElementById('review-carousel');
+      const reviewCarouselPrev = document.getElementById('review-carousel-prev');
+      const reviewCarouselNext = document.getElementById('review-carousel-next');
+
+      reviewToggleButton?.addEventListener('click', () => {
+        reviewFormPanel.classList.remove('hidden');
+      });
+
+      reviewFormClose?.addEventListener('click', () => {
+        reviewFormPanel.classList.add('hidden');
+      });
+
+      const getCsrfToken = () => {
+        const cookie = document.cookie.split('; ').find((item) => item.startsWith('csrftoken='));
+        return cookie ? cookie.split('=')[1] : '';
+      };
+
+      reviewForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(reviewForm);
+        const response = await fetch(window.location.href, {
+          method: 'POST',
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            'X-CSRFToken': getCsrfToken(),
+          },
+          body: formData,
+        });
+
+        const payload = await response.json();
+        if (response.ok && payload.ok) {
+          reviewStatusMessage.textContent = payload.message;
+          reviewStatusMessage.classList.remove('hidden');
+          reviewForm.reset();
+          reviewFormPanel.classList.remove('hidden');
+        }
+      });
+
+      const scrollReviews = (direction) => {
+        if (!reviewCarousel) {
+          return;
+        }
+        const firstCard = reviewCarousel.querySelector('article');
+        const cardWidth = firstCard ? firstCard.getBoundingClientRect().width + 16 : 320;
+        const maxScrollLeft = reviewCarousel.scrollWidth - reviewCarousel.clientWidth;
+        const targetLeft = Math.max(0, Math.min(reviewCarousel.scrollLeft + direction * cardWidth, maxScrollLeft));
+        reviewCarousel.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      };
+
+      reviewCarouselPrev?.addEventListener('click', () => scrollReviews(-1));
+      reviewCarouselNext?.addEventListener('click', () => scrollReviews(1));
+    </script>
+  </body>
+</html>
